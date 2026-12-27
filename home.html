@@ -7,6 +7,12 @@
     <title>Stick It</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        [hidden] { display: none !important; }
+        #new-note { display: grid; gap: 8px; max-width: 320px; margin: 16px auto; }
+        .note input, .note textarea, #new-note input, #new-note textarea { font: inherit; width: 100%; box-sizing: border-box; }
+    </style>
+    <script src="assets/js/app.js" defer></script>
 </head>
 
 <body>
@@ -16,38 +22,20 @@
     </nav>
 
     <img class="sticker left" src="assets/images/note1.png" alt="sticker">
-   <img class="sticker right" src="delete-svgrepo-com.svg" alt="Delete">
+    <img class="sticker right" src="delete-svgrepo-com.svg" alt="Delete">
 
-    <main>
-        <section class="note">
-            <h2>Study plan</h2>
-            <p>Review HTML and CSS then practice CSS grid </p>
-            <button type="button" class="plus" aria-label="Add to note">+</button>
-            <p class="date">Sat, 12 Dec 2026</p>
-        </section>
-        <section class="note">
-            <h2>Shopping list</h2>
-            <p>Avocados, lemon, bread and coffee.</p>
-            <button type="button" class="plus" aria-label="Add to note">+</button>
-            <p class="date">Sat, 12 Dec 2026</p>
-        </section>
-        <section class="note">
-            <h2>Project ideas</h2>
-            <p>Add dark mode to Stick It.</p>
-            <button type="button" class="plus" aria-label="Add to note">+</button>
-            <p class="date">Sat, 12 Dec 2026</p>
-        </section>
-        <section class="note">
-            <h2>Don't forget</h2>
-            <p>Drink water and take a short break.</p>
-            <button type="button" class="plus" aria-label="Add to note">+</button>
-            <p class="date">Sat, 12 Dec 2026</p>
-        </section>
-    </main>
+    <form id="new-note" hidden>
+        <input type="text" id="note-title" placeholder="Title" required>
+        <textarea id="note-description" placeholder="Write your note..." required></textarea>
+        <button type="submit">Save note</button>
+    </form>
+
+    <p id="error-msg" role="alert" hidden></p>
+
+    <main></main>
     <br>
     <br>
     <br>
-    
 
     <footer>&copy; 2026 Stick It</footer>
 </body>
